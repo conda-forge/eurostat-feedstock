@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: eurostat
-  version: 1.1.1
+  version: "2.0.1"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/eurostat-${{ version }}.tar.gz
-  sha256: 6b70c5278084f603d6e92f481c1893f8ccc96f80d09347a822873a7ee679d54d
+  sha256: e60be09c96708bf94e67fded1a71688e2c8689c5449bba10e7ab55f7e4289e43
 
 build:
   number: 0
@@ -32,7 +32,9 @@ tests:
       imports:
         - eurostat
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: Tools to read data from Eurostat API.
